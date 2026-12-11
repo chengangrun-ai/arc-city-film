@@ -1,6 +1,6 @@
 ---
 name: arc-city-film
-description: 城市圆弧概念片制作 Skill。用一条反复出现的圆弧边缘串起 37 个材质、尺度与人文动作，锁定 25fps / 20.08s / 502 帧 / 38 镜头硬切；一行中文字幕居中于画面高度 28%，首尾共用同一镜收束。含广州版 37 镜预设（arc_guangzhou）与图片慢推、图生视频两条路线。
+description: 城市圆弧概念片制作 Skill。用一条反复出现的圆弧边缘串起 37 个材质、尺度与人文动作，锁定 25fps / 20.08s / 502 帧 / 38 镜头硬切；支持原版三阶段英文字幕与中文单行字幕两种模式，首尾共用同一镜收束。含广州版 37 镜预设（arc_guangzhou）与图片慢推、图生视频两条路线。
 ---
 
 > **作者：CAMI**
@@ -8,72 +8,81 @@ description: 城市圆弧概念片制作 Skill。用一条反复出现的圆弧�
 
 # Arc City Film · 一弧一城
 
-Turn one recurring curved edge into many material worlds. Change the subject, culture and copy; retain the approved film's photographic language, typographic texture, cutting rhythm and return to the opening scene. This is a **production workflow**, not just a prompt-writing exercise.
+把同一条反复出现的弧形边缘，变成许多个材质世界。换主体、换文化、换文案，但保留成片的摄影语言、文字质感、剪辑节奏，以及首尾回到同一镜的收束。这是一套**制作流程**，不只是写提示词。
 
-The package is agent-neutral. Codex can invoke it as `$arc-city-film`; other agents can read this file directly. Scripts run locally and do not require Codex, ChatCut or a specific editor. Generation needs a real supported tool/provider or authorized browser session; the skill itself supplies no credentials, credits or hidden model access.
+本包与具体 Agent 无关。Codex 里可用 `$arc-city-film` 调用；其他 Agent 直接读本文件即可。脚本在本地运行，不依赖 Codex、剪映或任何特定剪辑器。生成需要真实可用的工具、服务或已授权的浏览器会话；本 Skill 自身不提供任何密钥、额度或隐藏的模型入口。
 
-## Read only what you need
+## 只读你需要的那几份
 
-- Start with [intake](references/intake.md) and [style](references/style.md).
-- For generation, read [providers](references/providers.md) and [production](references/production.md).
-- Before rendering, read [rendering](references/rendering.md).
-- The immutable timing/source of truth is `assets/timeline.json`; visual examples and the original film preview are in `assets/reference/`. View `approved-film-preview.mp4` and the contact sheet before planning. Do not reconstruct the edit from prose or estimate cuts by eye.
+- 开工先读 [intake](references/intake.md) 和 [style](references/style.md)。
+- 要生成，读 [providers](references/providers.md) 和 [production](references/production.md)。
+- 渲染之前，读 [rendering](references/rendering.md)。
+- 时间表的唯一真源是 `assets/timeline.json`；视觉示例和原片预览在 `assets/reference/`。规划前先看 `approved-film-preview.mp4` 和 contact sheet。不要靠文字描述重建剪辑，也不要凭肉眼估计切点。
 
-## 1. Establish a usable brief
+## 1. 先立一份能用的 brief
 
-Reuse the user's existing answers. Obtain **theme/concept, cultural or regional scope, copy, route, supplied assets and generation access/budget**. If the theme is vague, offer three specific conceptual directions and a short fill-in form; do not demand a 37-item shopping list. Use `templates/brief.md` for a person or `templates/brief.json` for an agent.
+沿用用户已经给过的答案。需要拿到的只有：**主题／概念、文化或地域范围、文案、路线、已有素材、可用的生成渠道与预算**。主题太虚时，给三个具体方向加一张简表让他填，不要逼他列 37 项清单。给人用 `templates/brief.md`，给 Agent 用 `templates/brief.json`。
 
-Determine what the film says, not merely which country's symbols to insert. A country can contain many periods, communities and craft traditions. Research unfamiliar materials using relevant primary museum, craft, scientific or architectural sources; record source links with the proposed subjects. Do not label generic objects as culturally exclusive.
+想清楚这支片子要说什么，而不是往里塞哪个国家的符号。一个国家里有很多时代、社群和手艺传统。不熟悉的材质，去查博物馆、工艺、科学或建筑的一手资料，并把来源链接记在对应主体旁。不要把通用物件说成某文化独有。
 
-Create a diverse scene bank with **37 distinct subjects** before generation. Each subject must offer a believable circular edge, shallow convex silhouette, or a justified geometry/abacus exception. Include microscopic/liquid life, plants, craft, objects and architecture where appropriate to the concept. Keep microscopic and cosmic bridges if useful, but do not force Chinese objects, Earth, a particular religion or any country into an unrelated brief. The opening and ending must share the **same scene01 asset**; Earth is the reference default, not a universal theme requirement.
+生成之前先建一个**37 个不同主体**的场景库。每个主体都要能提供一条可信的弧形边缘、浅凸轮廓，或一个有理由的几何例外。按概念需要，混入微观／液体、植物、工艺、器物和建筑。微观与宇宙的桥段有用可以留，但别硬塞中国元素、地球、某种宗教或任何国家。开场与结尾必须共用**同一份 scene01 素材**；地球只是原片的默认值，不是通用要求。
 
-## 2. Choose one of two routes
+## 2. 二选一路线
 
-| Route | What to generate | What the editor does |
+| 路线 | 要生成什么 | 剪辑做什么 |
 |---|---|---|
-| `stills` | One approved still per unique scene | Exact locked cuts plus a gentle continuous keyframed push-in on each image. This is image animation; do not describe it as generated video. |
-| `video` | Approved stills, then actual image-to-video clips | Select clean moving windows and trim to the same locked frame counts. Preserve the physical motion logic and circular anchor. Never silently replace missing video with a still. |
+| `stills` | 每个场景一张定稿图 | 严格按锁定的切点硬切，每张图做一次平缓连续的关键帧推近。这属于图片动画，不要对外说成"生成视频"。 |
+| `video` | 先出定稿首帧，再出真实的图生视频片段 | 挑干净的运动窗口，裁到同样锁定的帧数。保留物理运动逻辑和圆弧锚点。缺片时绝不允许悄悄用静态图顶替。 |
 
-Both routes preserve **25 fps, 502 frames, 20.08 s, 38 logical shots, 37 unique scenes**, hard cuts and the original three-stage growing caption structure. Scene38 reuses scene01. No crossfades, extra logo cards, introductory still, pacing changes or additional scene repetition unless the user explicitly requests a different template. A changed duration/frame rate is a new variant and must not be called an exact timing reproduction.
+两条路线都必须保住：**25fps、502 帧、20.08 秒、38 个逻辑镜头、37 个独立场景**、硬切、以及原有的文字递进结构。第 38 镜复用第 1 镜。除用户明确要求换模板，不加叠化、不加 logo 卡、不加片头静帧、不改节奏、不重复镜头。改了时长或帧率就是另一个变体，不能对外称"精确复刻时间轴"。
 
-## 3. Plan all prompts, then produce in batches
+## 3. 先把提示词全部排完，再分批生产
 
-1. Fill `scene-bank.json` from the slot template; each row names a real subject, palette, material detail, cultural/source note, light and physically plausible motion.
-2. Run `scripts/prepare_prompts.py` to write all image/video prompts and a reviewable prompt sheet **before** sending generation jobs.
-3. Prefer an available native generation tool. For Codex, prefer GPT Image 2.5 when the tool explicitly exposes that backend; a tool with no model selector cannot prove it used 2.5. If exact 2.5 is required, use a verified authorized route exposing the actual model ID. See provider routing; never pretend unavailable tools exist.
-4. Use user-provided images when suitable. For text-to-image generate without uploaded references; for a chosen image-edit route, inspect and attach the actual references using supported interfaces.
-5. Submit independent stills in bounded batches. Once a submission is acknowledged, prepare the next; do not serialize the entire production by waiting for one video to finish before preparing the next still. Track `scene_id → prompt → provider job ID → downloaded file`. Respect the provider's real concurrency limit and the user's budget.
-6. Inspect the pixels. Reject a complete little object floating in the center, a concave bowl-shaped silhouette, empty/flat material, wrong cultural form, extra lettering or a bad anchor. Revise the specific failure rather than indefinitely rolling the same prompt. Attempt limits belong to the new brief, not a previous project's credit budget.
-7. For `video`, batch-submit approved first frames with their motion prompts; collect originals, inspect full clips and the precise edit windows. The frame must genuinely move during the short excerpt. Camera drift, light/refraction and liquid motion should remain plausible; architecture, coins and carved patterns must remain rigid.
+1. 按槽位模板填 `scene-bank.json`；每行写清真实主体、色调、材质细节、文化或来源备注、光线，以及物理上说得通的运动。
+2. 先跑 `scripts/prepare_prompts.py`，把所有图片／视频提示词和一份可复核的提示词单写出来，**再**提交生成任务。
+3. 优先用现成的原生生图工具。在 Codex 里，若工具明确暴露 GPT Image 2.5 后端就优先用它；没有模型选择器的工具无法证明它用的是 2.5。必须精确 2.5 时，走能显示真实模型 ID 的已验证授权渠道。参见渠道说明；绝不假装不存在的工具可用。
+4. 有合适的用户素材就直接用。文生图不要挂参考图；走改图路线时，通过受支持的界面真实查看并附上参考。
+5. 独立静态图分批提交。一批确认收下就立刻准备下一批，不要等一段视频渲完才开始下一张图。维护 `scene_id → 提示词 → 渠道任务号 → 落地文件` 的账。遵守渠道真实并发上限和用户预算。
+6. **看像素**。以下一律打回：完整小物件孤零零浮在中间、下缘凹成碗形、材质空或平、文化形制不对、多出文字、锚点歪。改的是那条具体毛病，不是把同一句提示词无限重摇。重试次数归当次 brief 管，不继承上一个项目剩下的额度。
+7. 走 `video` 时，把定稿首帧连运动提示词成批提交；收原片，逐条看完整片段和精确剪辑窗口。抽出来的那一小段里画面必须真的在动。镜头漂移、光线折射、液体流动要合理；建筑、钱币、雕刻纹样必须保持刚性。
 
-Maintain a generation ledger with attempts, known/unknown outcome, actual backend, dimensions, quoted cost and output file. Retry an uncertain submission only after checking whether it already exists. Download failure is not generation failure.
+维护一份生成台账：尝试次数、结果已知／未知、实际后端、尺寸、报价成本、输出文件。结果不明的提交，先查是不是已经产出了，再决定重不重发。下载失败不等于生成失败。
 
-## 4. Render the locked film
+## 4. 渲染锁定版
 
-Use the included CLI described in [rendering](references/rendering.md), or reproduce its manifest in another editor exactly. Resolve every asset locally before a final render. No references to this package creator's machine or historical cloud project IDs may enter a new project.
+用 [rendering](references/rendering.md) 里写的随包 CLI，或在别的剪辑器里一比一复刻它的 manifest。最终渲染前把每个素材都在本地落实。新工程里不许残留本包作者机器上的路径，也不许留历史云工程 ID。
 
-- Keep title layers separate from generated images/video. Default English `Within / every form / a universe` and ending `咫尺之间 / 万象自生` are included as approved RGBA artwork.
-- Custom copy keeps three reveal phases and two ending phrases, stable distressed ink, progressively growing type and the curved baseline. Do not automatically translate the English. Use the user's language and a suitable supplied/local font; never silently replace the reference typography with a clean modern sans-serif.
-- Use the bundled original reference soundtrack by default: `assets/audio/reference-score.m4a`, aligned to timeline zero for the full 20.08-second program. `init` copies it into the new project. Offer custom music as an option; record its explicit source offset. **Exact picture timing alone does not make an arbitrary song beat-matched.** Arrange custom music around the fixed cue map; do not retime the picture to a different song.
-- Route A gives every still an anchor-centered slow push; route B uses real model motion and controlled editorial framing. Preserve the reference's opening/closing relationship and upward closing reframe.
+- 文字层始终与生成的图片／视频分开。默认英文三段 `Within / every form / a universe` 和结尾 `咫尺之间 / 万象自生` 已作为定稿 RGBA 图层附带。
+- 自定义文案保留三段揭示、两句结尾、稳定的破损墨迹、逐段放大的字号和弯曲的基线。英文不要自动翻译。用用户的语言加一款合适的本地字体；绝不悄悄把参考字形换成干净现代的无衬线。
+- 默认用包内原参考配乐 `assets/audio/reference-score.m4a`，对齐全片 20.08 秒的时间轴零点；`init` 会把它复制进新工程。自定义音乐作为可选项，并记录它的明确起始偏移。**只有画面对点，不等于随便一首歌就能踩准拍。** 让音乐去贴固定的 cue map，不要为了另一首歌改画面时间。
+- A 路线给每张定格图一个以锚点为中心的缓慢推近；B 路线用模型真实运动加受控的剪辑取景。保留参考片的开场／结尾关系，以及结尾那次向上抬镜。
 
-## 5. Verify and deliver
+## 5. 核验与交付
 
-Run the renderer's verification and inspect a contact sheet, every cut boundary, text phases and the full playback with audio. Check **38 ordered slots, exact cut frames, 502 program frames, zero black gaps, readable titles, anchor continuity, only the opening/closing scene repeated**, and a source-valid moving window for every video slot. Treat automated difference scores as evidence, not a substitute for looking: grain alone can look like motion numerically.
+跑渲染器自带的核验，并亲自看 contact sheet、每一个切点、文字各阶段，以及带声音的完整播放。要核对的是：**38 个有序槽位、切点帧号精确、全片 502 帧、没有黑缝、文字可读、锚点连续、只有首尾那一镜被重复**，以及每一段视频槽位都来自真实有效的运动窗口。自动化差异分数只当证据，不能代替肉眼——只有颗粒噪点，在数值上也会像"在动"。
 
-Export the final H.264 MP4, preserve originals, deliver a scene/prompt/provider ledger and a compact preview. Separate a silent preview from a finished sound version. If generation access is missing, still deliver the complete concept, scene bank and provider-ready prompts; state exactly which production step remains rather than claiming the film is done. Do not publish or send it to others unless the user requested that.
+导出最终 H.264 MP4，保留原始素材，交付场景／提示词／渠道台账和一份精简预览。无声预览与完成版音轨要分开给。如果生成渠道缺失，也要把完整概念、场景库和可直接投喂的提示词交付到位，并明确说清还差哪一步，而不是谎称片子做完了。用户没要求，就不要对外发布或转发。
 
-## Boundaries of this recipe
+## 这套方子的边界
 
-This package captures the user's approved cinematic edit, **not the later Kling Image4 text-to-image experiment**. Its examples are replaceable and its frame clock is fixed. Provider prices, login sessions, browser controls and model menus are not fixed: inspect the actual supported interface at execution time. Existing user authorization carries forward; this skill does not add an approval gate to every generation or reversible render.
+本包固化的是一版已通过的成片剪辑，**不是后期那次 Kling Image4 文生图实验**。它的示例可替换，帧表固定。渠道价格、登录会话、浏览器控件和模型菜单都不固定：执行时看你手上真实的界面。用户已有的授权继续有效；本 Skill 不会给每次生成或可逆渲染再加一道审批关卡。
 
+## 中文单行字幕模式（本二创新增）
+
+除原版三阶段英文格式外，本包支持**整片只出一行中文**的模式，用于城市片。
+
+- 水平居中；文字中心固定在画面高度 **28%**（实测自参考片）。
+- 字高 **90px**（1080p，字号约 104px；720p 下 60px）。
+- 宋体／思源宋体 Regular；字距约 **0.6 字宽**。
+- 深底用暖白 `#F5F1E8`，浅底用墨黑 `#1A1916`；不描边、不发光、不加框、不加英文。
+- 每镜一条，内容为该镜的物名，2–7 字；随镜头硬切，不做逐帧动画。
+- 首镜出总标题，末镜出结尾语，末镜画面复用首镜并轻微上移落版。
 
 ## 广州版预设（本二创新增）
 
 - `templates/scene-bank-guangzhou.json`：37 镜主体清单，含「哪条边成弧 / 上方底色 / 光线 / 中文字幕 / 类型」。
 - 比例：景色 10、微观 15、人文 12（30% / 40% / 30%）。
-- 字幕：01 为「中国 · 广州」，37 为「来花城，得闲饮茶」，其余为该镜物名，2–7 字。
-- 字幕版式（实测自参考片，1080p）：水平居中；文字中心在画面高度 **28%**；字高 **90px**（字号约 104px）；宋体 Regular；字距约 **0.6 字宽**；深底暖白 #F5F1E8，浅底墨黑 #1A1916；不描边、不发光、不加英文。
+- 字幕：01 为「中国 · 广州」，37 为「来花城，得闲饮茶」，其余为该镜物名。
 - 弧：弧顶在画面顶端往下 **55%**，两端到左右边缘落到 **72%**，弧线以上 45% 为纯色平场。
+- 出图硬规则：画面下缘必须由**一个物体的一条连续边**构成并横贯全幅；禁止一排圆球、一排珠子、一排窗户（连起来是波浪）。
 - 参考成片：`assets/reference/gz-demo.mp4`（1920×1080 / 25fps / 20.08s）。
-
