@@ -1,0 +1,402 @@
+{
+  "preset": "arc_guangzhou",
+  "title": "中国 · 广州",
+  "ratio": {
+    "scenery": 10,
+    "macro": 15,
+    "human": 12
+  },
+  "clock": {
+    "fps": 25,
+    "frames": 502,
+    "duration": 20.08,
+    "shots": 38,
+    "unique_scenes": 37
+  },
+  "arc": {
+    "apex_from_top": 0.55,
+    "edge_from_top": 0.72,
+    "top_flat_ratio": 0.45
+  },
+  "caption": {
+    "center_y": 0.284,
+    "height_px_1080": 90,
+    "font": "Songti Regular",
+    "letter_spacing_em": 0.6,
+    "ink": "#1A1916",
+    "paper": "#F5F1E8"
+  },
+  "prompt_template": "摄影特写，{subject}，物体必须超出画面左右边框，不要完整物体。{arc_edge}横贯整个画面宽度，形成一条不间断、宽而浅的凸弧：弧的最高点在从画面顶端往下 55% 处，两端到左右边缘时落到从顶端往下 72%。弧线以上到画面顶端这 45% 是一整块干净的{top_color}平色，不要渐变、不要散景、不要云、不要光晕。{light}。真实材质、低饱和、细颗粒。不要文字、不要 logo、不要居中球体、不要完整物体。",
+  "scenes": [
+    {
+      "scene": 1,
+      "type": "scenery",
+      "subject": "猎德大桥的红色钢箱拱，桥面高度侧拍",
+      "arc_edge": "钢拱上弦",
+      "top_color": "薄雾灰白天空",
+      "light": "斜阳侧光，漆面磨损与铆钉",
+      "caption": "中国 · 广州",
+      "reuse": null
+    },
+    {
+      "scene": 2,
+      "type": "macro",
+      "subject": "新鲜荔枝对半切开，果肉晶亮带汁",
+      "arc_edge": "果皮与果肉切边",
+      "top_color": "浅粉",
+      "light": "侧逆光透果肉",
+      "caption": "荔枝",
+      "reuse": null
+    },
+    {
+      "scene": 3,
+      "type": "human",
+      "subject": "点心师傅捏虾饺褶的手指",
+      "arc_edge": "蒸笼口沿",
+      "top_color": "米白",
+      "light": "柔和逆光，指皮半透",
+      "caption": "虾饺",
+      "reuse": null
+    },
+    {
+      "scene": 4,
+      "type": "scenery",
+      "subject": "中山纪念堂蓝琉璃瓦穹顶，低处仰拍",
+      "arc_edge": "穹顶檐口",
+      "top_color": "淡青天",
+      "light": "午后斜光，勾头滴水",
+      "caption": "中山纪念堂",
+      "reuse": null
+    },
+    {
+      "scene": 5,
+      "type": "macro",
+      "subject": "双皮奶表面皱起的奶皮",
+      "arc_edge": "奶皮翘边",
+      "top_color": "奶白",
+      "light": "低温冷光",
+      "caption": "双皮奶",
+      "reuse": null
+    },
+    {
+      "scene": 6,
+      "type": "macro",
+      "subject": "沙河粉一层压一层，粉皮半透明",
+      "arc_edge": "最上张的卷边",
+      "top_color": "象牙白",
+      "light": "侧逆光透亮",
+      "caption": "沙河粉",
+      "reuse": null
+    },
+    {
+      "scene": 7,
+      "type": "human",
+      "subject": "掀开竹蒸笼盖，白汽涌出，手在盖柄",
+      "arc_edge": "蒸笼口沿",
+      "top_color": "米白",
+      "light": "蒸汽逆光发亮",
+      "caption": "茶楼蒸笼",
+      "reuse": null
+    },
+    {
+      "scene": 8,
+      "type": "scenery",
+      "subject": "陈家祠屋脊石湾陶塑，人物走兽挤满",
+      "arc_edge": "屋脊顶线",
+      "top_color": "灰白天",
+      "light": "侧光，釉面反光",
+      "caption": "陈家祠屋脊",
+      "reuse": null
+    },
+    {
+      "scene": 9,
+      "type": "macro",
+      "subject": "木棉花蕊放射状花丝，顶端金黄",
+      "arc_edge": "花托边缘",
+      "top_color": "深蓝",
+      "light": "侧逆光，花丝透红",
+      "caption": "木棉",
+      "reuse": null
+    },
+    {
+      "scene": 10,
+      "type": "human",
+      "subject": "广绣绣娘的手在绷架上穿红线",
+      "arc_edge": "绣绷上沿",
+      "top_color": "米黄",
+      "light": "斜射光，丝线绒毛",
+      "caption": "广绣",
+      "reuse": null
+    },
+    {
+      "scene": 11,
+      "type": "macro",
+      "subject": "广彩瓷盘口沿，描金与开光边框",
+      "arc_edge": "盘沿金线",
+      "top_color": "朱红",
+      "light": "侧光，金彩凸起",
+      "caption": "广彩",
+      "reuse": null
+    },
+    {
+      "scene": 12,
+      "type": "scenery",
+      "subject": "六榕寺花塔层层塔檐，从下仰拍",
+      "arc_edge": "单层塔檐檐口",
+      "top_color": "淡蓝天",
+      "light": "侧光，瓦檐层层投影",
+      "caption": "花塔",
+      "reuse": null
+    },
+    {
+      "scene": 13,
+      "type": "macro",
+      "subject": "榕树叶表皮叶脉，叶尖挂露珠",
+      "arc_edge": "叶冠顶缘",
+      "top_color": "墨绿",
+      "light": "侧逆光，叶片透光",
+      "caption": "榕树",
+      "reuse": null
+    },
+    {
+      "scene": 14,
+      "type": "human",
+      "subject": "打铜师傅一双手锤铜壶",
+      "arc_edge": "铜壶壶肩",
+      "top_color": "土黄",
+      "light": "侧光，锤痕与手背青筋",
+      "caption": "打铜",
+      "reuse": null
+    },
+    {
+      "scene": 15,
+      "type": "macro",
+      "subject": "玉镯镯身，玉里绵絮与色根",
+      "arc_edge": "镯沿",
+      "top_color": "翠绿",
+      "light": "透光，玉质半透明",
+      "caption": "玉镯",
+      "reuse": null
+    },
+    {
+      "scene": 16,
+      "type": "scenery",
+      "subject": "沙面大街欧式连拱廊，柱列",
+      "arc_edge": "连续拱券顶弧",
+      "top_color": "米白墙面",
+      "light": "柔和散射光",
+      "caption": "沙面",
+      "reuse": null
+    },
+    {
+      "scene": 17,
+      "type": "macro",
+      "subject": "芭蕉叶叶脉与裂口，叶缘卷起",
+      "arc_edge": "叶片侧缘",
+      "top_color": "灰绿",
+      "light": "逆光，叶脉透亮",
+      "caption": "芭蕉",
+      "reuse": null
+    },
+    {
+      "scene": 18,
+      "type": "human",
+      "subject": "煲仔饭揭盖浇豉油，一手举小碟",
+      "arc_edge": "瓦煲口沿",
+      "top_color": "深褐",
+      "light": "侧光，饭焦油光",
+      "caption": "煲仔饭",
+      "reuse": null
+    },
+    {
+      "scene": 19,
+      "type": "macro",
+      "subject": "西关青砖墙砖缝与水渍",
+      "arc_edge": "墙头砖线",
+      "top_color": "青灰",
+      "light": "侧光，砖面颗粒",
+      "caption": "青砖墙",
+      "reuse": null
+    },
+    {
+      "scene": 20,
+      "type": "scenery",
+      "subject": "西关大屋趟栊门，十几根圆木横档",
+      "arc_edge": "最上一根横档",
+      "top_color": "深色门洞",
+      "light": "门外天光射入",
+      "caption": "趟栊门",
+      "reuse": null
+    },
+    {
+      "scene": 21,
+      "type": "human",
+      "subject": "榄雕师傅捏乌榄核，刻刀下刀",
+      "arc_edge": "榄核上缘",
+      "top_color": "深褐",
+      "light": "侧光，核壳包浆",
+      "caption": "榄雕",
+      "reuse": null
+    },
+    {
+      "scene": 22,
+      "type": "macro",
+      "subject": "陈家祠琉璃瓦当，一片压一片",
+      "arc_edge": "瓦当顶沿",
+      "top_color": "靛蓝",
+      "light": "天光斜照，釉面反光",
+      "caption": "瓦当",
+      "reuse": null
+    },
+    {
+      "scene": 23,
+      "type": "macro",
+      "subject": "竹升面细面条，一束束挂着",
+      "arc_edge": "面束弯垂线",
+      "top_color": "米黄",
+      "light": "侧光，面条半透",
+      "caption": "竹升面",
+      "reuse": null
+    },
+    {
+      "scene": 24,
+      "type": "human",
+      "subject": "艇仔粥长柄铜勺从粥面抬起",
+      "arc_edge": "粥面与勺沿",
+      "top_color": "灰蓝",
+      "light": "晨光侧照，粥面挂料",
+      "caption": "艇仔粥",
+      "reuse": null
+    },
+    {
+      "scene": 25,
+      "type": "scenery",
+      "subject": "上下九骑楼连续拱券，二层出挑",
+      "arc_edge": "拱券顶线",
+      "top_color": "浅灰天",
+      "light": "阴天柔光，褪色招牌",
+      "caption": "骑楼",
+      "reuse": null
+    },
+    {
+      "scene": 26,
+      "type": "macro",
+      "subject": "竹竿上晾香云纱，莨绸被风鼓起",
+      "arc_edge": "布边弧",
+      "top_color": "靛蓝",
+      "light": "逆光，布面透亮",
+      "caption": "香云纱",
+      "reuse": null
+    },
+    {
+      "scene": 27,
+      "type": "human",
+      "subject": "醒狮点睛，毛笔点在狮眼，狮头额顶在前",
+      "arc_edge": "狮头额顶弧",
+      "top_color": "朱红",
+      "light": "侧光，彩绒球与金银线",
+      "caption": "醒狮",
+      "reuse": null
+    },
+    {
+      "scene": 28,
+      "type": "scenery",
+      "subject": "镇海楼红砂岩墙与雉堞",
+      "arc_edge": "雉堞顶线",
+      "top_color": "灰白天空",
+      "light": "斜光，砂岩风化面",
+      "caption": "镇海楼",
+      "reuse": null
+    },
+    {
+      "scene": 29,
+      "type": "macro",
+      "subject": "广式月饼模压花纹，饼皮油亮",
+      "arc_edge": "饼沿",
+      "top_color": "米黄",
+      "light": "侧光，饼面凸纹",
+      "caption": "月饼",
+      "reuse": null
+    },
+    {
+      "scene": 30,
+      "type": "human",
+      "subject": "广彩画师握描金笔，笔尖落在金线上",
+      "arc_edge": "瓷盘口沿",
+      "top_color": "深蓝",
+      "light": "侧光，笔尖高光",
+      "caption": "描金",
+      "reuse": null
+    },
+    {
+      "scene": 31,
+      "type": "macro",
+      "subject": "酸枝木嵌螺钿家具面，贝壳泛彩",
+      "arc_edge": "木面边沿",
+      "top_color": "墨黑",
+      "light": "侧光，螺钿虹彩",
+      "caption": "螺钿",
+      "reuse": null
+    },
+    {
+      "scene": 32,
+      "type": "scenery",
+      "subject": "海珠桥铆接钢桁架，老钢梁横过",
+      "arc_edge": "上弦杆",
+      "top_color": "薄雾白天空",
+      "light": "侧光，旧钢锈斑",
+      "caption": "海珠桥",
+      "reuse": null
+    },
+    {
+      "scene": 33,
+      "type": "human",
+      "subject": "年宵花市抱一枝桃花的手",
+      "arc_edge": "桃花枝弯垂线",
+      "top_color": "正红",
+      "light": "平光，花瓣薄透",
+      "caption": "桃花",
+      "reuse": null
+    },
+    {
+      "scene": 34,
+      "type": "macro",
+      "subject": "石湾窑开片釉，冰裂纹层层",
+      "arc_edge": "器物口沿",
+      "top_color": "孔雀蓝",
+      "light": "侧光，釉面开片",
+      "caption": "石湾釉",
+      "reuse": null
+    },
+    {
+      "scene": 35,
+      "type": "human",
+      "subject": "凉茶铺长柄勺从铜锅舀凉茶",
+      "arc_edge": "铜锅口沿",
+      "top_color": "深褐",
+      "light": "侧光，药汤黑亮",
+      "caption": "凉茶",
+      "reuse": null
+    },
+    {
+      "scene": 36,
+      "type": "scenery",
+      "subject": "黄埔古港石板码头，石阶一级级入水",
+      "arc_edge": "石阶最上一级",
+      "top_color": "淡青江天",
+      "light": "晨光，水渍青苔",
+      "caption": "黄埔古港",
+      "reuse": null
+    },
+    {
+      "scene": 37,
+      "type": "scenery",
+      "subject": "复用 01 同一张图（回扣开场）",
+      "arc_edge": "同 01",
+      "top_color": "同 01",
+      "light": "同 01",
+      "caption": "来花城，得闲饮茶",
+      "reuse": "scene01"
+    }
+  ]
+}
